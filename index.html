@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نَفَس | لعبة ترك السجاير</title>
+<meta name="description" content="لعبة مجانية بتساعدك تبطّل السجاير: ربّي رفيقك «نَفَس»، اطلع مستويات، اربح شارات، والعب معركة الرغبة لما تهجم عليك.">
+<meta name="claude:search" content="A playful quit-smoking game. The player raises a cute lung buddy that turns from smoky grey to healthy pink as smoke-free time passes, climbs ten levels, unlocks badges, completes a daily mission and plays a two-minute craving battle where they pop rising smoke puffs. Also shows money saved, cigarettes avoided and a journey map of body milestones. Arabic with an English toggle, bright sky, coral and sunny yellow.">
+<meta property="og:title" content="نَفَس | لعبة ترك السجاير">
+<meta property="og:description" content="ربّي رفيقك، اطلع مستويات، واربح معركة الرغبة. مجاني وبدون تسجيل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- Google Analytics: put the GA4 Measurement ID below -->
+<script>
+window.GA_ID="";
+if(window.GA_ID){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+window.GA_ID;document.head.appendChild(g);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",window.GA_ID);}
+else{window.gtag=function(){}}
+</script>
+<style>
+/* VOICE: playful, loving, cheering; a pocket game, not a clinic
+   IDEA: a tamagotchi you keep alive by not smoking: your lungs as a buddy
+   PICTURE: the buddy «نَفَس», grey and smoky at day 0, pink and sparkling at day 30
+   COLOUR and TYPE: sky blue ground, coral, sunny yellow; Baloo Bhaijaan 2 throughout
+   LAYOUT: buddy + level first, craving button, stats, mission, badges, journey */
+:root{color-scheme:light dark;--bg:light-dark(#e8f4fc,#0e1b2b);--card:light-dark(#fff,#16273a);--ink:light-dark(#10273a,#eef6fc);--mute:light-dark(#587083,#9db4c6);--sky:light-dark(#2a8be0,#69b8f5);--skyl:light-dark(#d2e8f8,#1f3a55);--acc:#ff6b4a;--sun:#ffc93c;--line:light-dark(#d7e7f3,#24405c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",Tahoma,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:auto;padding:0 max(4vw,14px)}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h2{font-size:clamp(24px,4vw,30px);margin-bottom:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,24px)}
+button,.btn{font:inherit;cursor:pointer;min-height:48px;border-radius:999px;border:0;padding:10px 22px;font-weight:800;font-size:17px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input{font:inherit;font-size:16px;padding:10px 14px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:15px;color:var(--mute);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0}
+.logo{font-weight:800;font-size:28px;color:var(--sky);display:flex;align-items:center;gap:8px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:inline-block;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12)}
+.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:15px;min-height:44px;padding:6px 16px}
+</style>
+<div class="wrap"><header><span class="logo"><i aria-hidden="true"></i><span data-t="logo"></span></span><button class="ghost" id="lang" type="button">English</button></header></div>
+
+<style>
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-bottom:40px}
+.start h1{font-size:clamp(34px,6vw,52px);margin-bottom:10px}
+.start p{color:var(--mute);font-size:19px;margin:0 0 18px}
+.form{display:grid;gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.go{background:var(--acc);color:#fff;font-size:20px;min-height:56px;box-shadow:0 5px 0 #c94a2e}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #c94a2e}
+.nowb{background:var(--skyl);color:var(--sky);min-height:44px;font-size:15px}
+@media(max-width:760px){.start{grid-template-columns:1fr}.start .bud{order:-1;max-width:240px;margin:auto}}
+</style>
+<section class="wrap start" id="startScr" hidden>
+  <div>
+    <h1 data-t="sh"></h1>
+    <p data-t="sp"></p>
+    <div class="card form">
+      <label><span data-t="fname"></span><input id="iName" maxlength="20" autocomplete="nickname"></label>
+      <label><span data-t="fquit"></span><input type="datetime-local" id="iQuit"></label>
+      <button class="nowb" id="bNow" type="button" data-t="now"></button>
+      <div class="row2">
+        <label><span data-t="fper"></span><input type="number" id="iPer" min="1" value="20" inputmode="numeric"></label>
+        <label><span data-t="fprice"></span><input type="number" id="iPrice" min="0" step="any" inputmode="decimal"></label>
+      </div>
+      <label><span data-t="fcur"></span><input id="iCur" maxlength="8"></label>
+      <button class="go" id="bGo" type="button" data-t="go"></button>
+      <small style="color:var(--mute)" data-t="priv"></small>
+    </div>
+  </div>
+  <div class="bud" id="bud0"></div>
+</section>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-bottom:10px}
+.bud svg{width:100%;height:auto;display:block}
+.bud{position:relative;max-width:400px;width:100%;margin:auto}
+.float{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.hi{font-size:18px;color:var(--mute);font-weight:600}
+.lvl{font-size:clamp(30px,5vw,44px);font-weight:800;margin:2px 0 4px}
+.lvl em{font-style:normal;color:var(--acc)}
+.say{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 16px;font-weight:600;position:relative;margin:10px 0 14px}
+.xp{height:22px;border-radius:999px;background:var(--skyl);overflow:hidden;border:2px solid var(--line)}
+.xp b{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--acc));border-radius:999px;transition:width 1s}
+.xpl{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-top:4px;flex-wrap:wrap}
+.crave{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;background:var(--acc);color:#fff;font-size:21px;min-height:64px;box-shadow:0 6px 0 #c94a2e;animation:pulse 2.4s infinite}
+.crave:active{transform:translateY(3px);box-shadow:0 3px 0 #c94a2e}
+@keyframes pulse{50%{filter:brightness(1.08)}}
+@media(max-width:760px){.game{grid-template-columns:1fr}.game .bud{max-width:270px}}
+</style>
+<main id="gameScr" hidden>
+<section class="wrap game">
+  <div class="bud float" id="bud" aria-hidden="true"></div>
+  <div>
+    <div class="hi" id="hello"></div>
+    <h1 class="lvl" id="lvl"></h1>
+    <div class="xp" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="xpbar"><b id="xp"></b></div>
+    <div class="xpl"><span id="xpl"></span><span id="clock"></span></div>
+    <div class="say" id="say"></div>
+    <button class="crave" id="bCrave" type="button" data-t="crave"></button>
+  </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px auto}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px;text-align:center}
+.stat b{display:block;font-size:clamp(24px,4vw,32px);font-weight:800;line-height:1.2;white-space:nowrap}
+.stat span{font-size:14px;color:var(--mute)}
+.stat:nth-child(1) b{color:var(--sky)}.stat:nth-child(2) b{color:#1ea672}.stat:nth-child(3) b{color:var(--acc)}.stat:nth-child(4) b{color:#c98a00}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="wrap stats">
+  <div class="stat"><b id="sDays">0</b><span data-t="tdays"></span></div>
+  <div class="stat"><b id="sMoney">0</b><span data-t="tmoney"></span></div>
+  <div class="stat"><b id="sCigs">0</b><span data-t="tcigs"></span></div>
+  <div class="stat"><b id="sWins">0</b><span data-t="twins"></span></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:28px}
+.mis{background:linear-gradient(135deg,var(--sun),#ffdf7e);color:#3b2a00;border:0}
+.mis h3{font-size:15px;opacity:.75;font-weight:600}.mis p{font-size:22px;font-weight:800;margin:4px 0 12px;line-height:1.3}
+.mis button{background:#3b2a00;color:#ffe9a8}.mis button[disabled]{opacity:.7;cursor:default}
+.love h3{font-size:15px;color:var(--mute);font-weight:600}.love p{font-size:21px;font-weight:600;margin:4px 0 0;line-height:1.45}
+.love .copy{margin-top:12px;background:var(--skyl);color:var(--sky);font-size:15px;min-height:44px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+</style>
+<section class="wrap two">
+  <div class="card mis"><h3 data-t="mish"></h3><p id="mission"></p><button id="bMis" type="button"></button></div>
+  <div class="card love"><h3 data-t="loveh"></h3><p id="love"></p><button class="copy" id="bShare" type="button" data-t="share"></button></div>
+</section>
+
+<style>
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:28px}
+.bdg{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:14px 10px;text-align:center;font-size:14px;color:var(--mute)}
+.bdg i{font-style:normal;font-size:34px;display:block;filter:grayscale(1);opacity:.35}
+.bdg b{display:block;font-size:15px;line-height:1.3;margin-top:4px}
+.bdg.on{border:2px solid var(--sun);color:var(--ink);background:light-dark(#fffaf0,#2a2a1c)}
+.bdg.on i{filter:none;opacity:1}
+</style>
+<section class="wrap"><h2><span data-t="badh"></span> <small id="bcount" style="color:var(--mute);font-size:18px"></small></h2><div class="badges" id="badges"></div></section>
+
+<style>
+.map{position:relative;display:grid;gap:12px;padding-inline-start:34px;margin-bottom:28px}
+.map::before{content:"";position:absolute;inset-inline-start:13px;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--line)}
+.stop{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px}
+.stop::before{content:"";position:absolute;inset-inline-start:-31px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--card);border:4px solid var(--line)}
+.stop.on{border-color:var(--sky)}.stop.on::before{background:var(--sky);border-color:var(--sky)}
+.stop b{color:var(--sky)}.stop small{float:inline-end;color:var(--mute);white-space:nowrap}
+.stop.on small{color:var(--sky);font-weight:800}
+</style>
+<section class="wrap"><h2 data-t="maph"></h2><div class="map" id="map"></div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 10px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:10px max(4vw,14px) 40px;max-width:760px;margin:auto}
+</style>
+<div class="wrap tools"><button class="ghost" id="bEdit" type="button" data-t="edit"></button><button class="ghost" id="bSlip" type="button" data-t="slip"></button></div>
+</main>
+<footer data-t="foot"></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,20,34,.72);display:grid;place-items:center;padding:14px;z-index:9}
+.ov[hidden]{display:none}
+.dlg{background:var(--card);border-radius:28px;padding:22px;width:min(520px,100%);text-align:center;max-height:96vh;overflow:auto}
+.dlg h2{margin-bottom:6px}.dlg p{color:var(--mute);margin:6px 0 14px}
+.arena{position:relative;height:min(52vh,380px);border-radius:22px;background:linear-gradient(var(--skyl),var(--bg));overflow:hidden;touch-action:manipulation;user-select:none}
+.puff{position:absolute;bottom:-80px;width:72px;height:72px;border-radius:50%;border:0;padding:0;min-height:0;background:radial-gradient(circle at 35% 35%,#e9eef2,#9aa6ae);box-shadow:20px 6px 0 -6px #b8c2c9,-18px 10px 0 -8px #c3ccd2;animation:rise linear forwards;cursor:pointer}
+@keyframes rise{to{transform:translateY(calc(-1 * min(52vh,380px) - 160px))}}
+.pop{position:absolute;font-weight:800;color:var(--acc);pointer-events:none;animation:up .8s forwards;font-size:20px}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.breath{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:24px;font-weight:800;color:var(--sky)}
+.hud{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin:8px 4px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pri{background:var(--acc);color:#fff}.sec{background:var(--skyl);color:var(--sky)}
+.trophy{font-size:72px;line-height:1}
+</style>
+<div class="ov" id="ovBattle" hidden role="dialog" aria-modal="true" aria-labelledby="btT">
+  <div class="dlg">
+    <h2 id="btT" data-t="bt"></h2>
+    <p data-t="bp"></p>
+    <div class="hud"><span>⏱ <span id="bTime">2:00</span></span><span>💨 <span id="bScore">0</span></span></div>
+    <div class="arena" id="arena"><div class="breath" id="breath"></div></div>
+    <div class="acts"><button class="sec" id="bDone" type="button" data-t="gone"></button></div>
+  </div>
+</div>
+<div class="ov" id="ovMsg" hidden role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="dlg"><div class="trophy" id="mI"></div><h2 id="mT"></h2><p id="mP"></p><div class="acts" id="mA"></div></div>
+</div>
+
+<script>
+{
+const D=864e5,H=36e5,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LV=[0,1/3,12,24,72,168,336,504,720,2160];
+const T={
+ar:{logo:"نَفَس",sh:"خلّي ترك السجاير لعبة… وإنت البطل",sp:"ربّي رفيقك «نَفَس»: كل ساعة بدون سجاير بتنضّفه وبتطلّعك مستوى. وإذا هجمت الرغبة، العب معركة دقيقتين وانتصر عليها.",fname:"شو بدك نناديك؟",fquit:"آخر سيجارة كانت إيمتى؟",now:"بطّلت هلأ! ⚡",fper:"كم سيجارة باليوم",fprice:"سعر العلبة",fcur:"العملة",go:"يلا نبلّش اللعبة 🎮",priv:"ما في تسجيل. كل إشي بينحفظ على جهازك إنت بس.",hello:n=>`أهلين ${n} 👋`,hero:"يا بطل",lvlw:"المستوى",next:(x)=>`باقي ${x} للمستوى الجاي`,maxl:"وصلت أعلى مستوى! 👑",crave:"🔥 هجمت عليّ الرغبة!",tdays:"يوم بدون سجاير",tmoney:"وفّرت",tcigs:"سيجارة ما دخنتها",twins:"معركة ربحتها",mish:"🎯 مهمة اليوم",misdo:"خلّصتها ✓",misdone:"عاش! خلّصت مهمة اليوم 🌟",loveh:"💌 رسالة إلك اليوم",share:"انسخ إنجازي وشاركه",copied:"انتسخ! الصقه وين ما بدك 📋",badh:"🏅 شاراتك",maph:"🗺️ خريطة الرحلة",edit:"✏️ عدّل بياناتي",slip:"زلّيت؟ ما في مشكلة",foot:"لعبة للتشجيع، ومش بديل عن الطبيب. إذا بدك بدائل النيكوتين أو عندك مشكلة صحية، استشير طبيب أو صيدلي. المواعيد الصحية تقريبية.",bt:"معركة الرغبة ⚔️",bp:"الرغبة بتروح خلال دقايق. فقّع غيمات الدخان لحد ما يخلص الوقت، وتنفّس معي.",gone:"راحت الرغبة، خلصت ✓",bin:"شهيق…",bhold:"احبس…",bout:"زفير…",pops:["برافو!","ولا وحدة!","إنت أقوى!","نفَس نضيف!","كمان!","بطل!"],winT:"ربحت المعركة!",winP:(s)=>`فقّعت ${s} غيمة دخان، والرغبة راحت. نَفَس فخور فيك 💙`,ok:"يلا نكمّل",slipT:"زلّيت؟ عادي، صار مع كتير أبطال",slipP:"سيجارة وحدة ما بتمحي اللي عملته. بنرجّع العدّاد لهلأ، وشاراتك ومعاركك بيضلّوا معك.",slipY:"رجّع العدّاد وكمّل 💪",cancel:"لا، رجعت",u:["ي","س","د"],dl:"باقي",du:"يوم",reached:"✓ وصلت",
+lv:["البداية 🌱","أول نفَس","صامد","يوم كامل!","قاهر الذروة","أسبوع بطل","حرّ","نجم","بطل الشهر 🏆","أسطورة 👑"],
+say:["أنا لسا مدخّن شوي… بس عم حس بالأمل!","قلبي عم يهدى، كمّل!","صار الهوا أنضف جواتي 😊","يوم كامل! أنا فخور فيك","أصعب أيام صارت وراك! 💪","أسبوع! صرت أتنفّس أحسن","شوف لوني كيف صار! 🌸","حاسس بالخفة، الله يخليك","شهر!! إنت بطلي ✨","إنت أسطورة حقيقية 👑"],
+mis:["اشرب ٨ كاسات مي اليوم 💧","امشِ ١٠ دقايق بعد الأكل 🚶","احكي لصاحب إنك بطّلت 📣","بدّل قهوة المسا بنعناع 🌿","اكتب ٣ أسباب بطّلت عشانها ✍️","نام بكير الليلة 😴","احسب كم وفّرت وخطط لهدية 🎁","غيّر مكان قعدة السيجارة 🪑","جرّب تنفّس ٤-٤-٦ خمس مرات 🌬️","كُل فاكهة بدل السيجارة 🍎","ضحّك حدا اليوم 😄","رتّب ركن صغير بالبيت 🧹"],
+love:["كل رغبة بتعدّيها بتخلّي الجاية أضعف.","إنت مش عم تحرم حالك، إنت عم تحرّر حالك.","جسمك عم يشكرك كل ساعة، حتى لو ما حسيت.","مش لازم تكون مثالي، بس لا توقف.","الناس اللي بحبوك عم يتنفّسوا أنضف بسببك.","ريحتك، نفَسك، طاقتك… كلها عم ترجع.","اليوم الصعب بيعدّي، وإنت بتضل البطل.","فخورين فيك، حتى لو ما حدا قالها اليوم 💙"],
+shareTxt:(d,l,m)=>`🎮 صارلي ${d} يوم بدون سجاير، ووصلت لمستوى «${l}» بلعبة نَفَس! وفّرت ${m}. مين معي؟ 💪`,
+bd:[["⏱️","أول ٢٠ دقيقة"],["🌙","أول ١٢ ساعة"],["☀️","يوم كامل"],["⛰️","قهرت الذروة (٣ أيام)"],["🔥","أسبوع"],["🌸","أسبوعين"],["🏆","شهر كامل"],["💵","وفّرت ثمن علبة"],["💰","وفّرت ١٠ علب"],["⚔️","أول معركة"],["🛡️","٥ معارك"],["🦁","٢٠ معركة"],["🎯","أول مهمة"],["⭐","٧ مهمات"]],
+ms:[["٢٠ دقيقة",1/3,"النبض والضغط بيبلشوا يرجعوا لطبيعتهم"],["١٢ ساعة",12,"أول أكسيد الكربون بالدم بيرجع طبيعي"],["يومين",48,"الشم والطعم بيبلشوا يصحوا"],["٣ أيام",72,"النيكوتين طلع تقريباً، والتنفس أسهل"],["أسبوعين",336,"الدورة الدموية والرئة بيتحسنوا"],["شهر",720,"الكحة وضيق النفس بيخفّوا"],["٣ شهور",2160,"الرئة بتشتغل أحسن بشكل واضح"],["سنة",8760,"خطر أمراض القلب بينزل لحوالي النص"]]},
+en:{logo:"Nafas",sh:"Make quitting a game, and you're the hero",sp:"Raise your buddy «Nafas»: every smoke-free hour cleans it up and levels you up. When a craving hits, play a two-minute battle and beat it.",fname:"What should we call you?",fquit:"When was your last cigarette?",now:"I quit just now! ⚡",fper:"Cigarettes per day",fprice:"Price per pack",fcur:"Currency",go:"Let's play 🎮",priv:"No sign-up. Everything is saved only on your device.",hello:n=>`Hey ${n} 👋`,hero:"hero",lvlw:"Level",next:(x)=>`${x} to the next level`,maxl:"You reached the top level! 👑",crave:"🔥 A craving just hit me!",tdays:"days smoke-free",tmoney:"saved",tcigs:"cigarettes not smoked",twins:"battles won",mish:"🎯 Today's mission",misdo:"Done ✓",misdone:"Nice! Today's mission is done 🌟",loveh:"💌 A note for you today",share:"Copy my progress to share",copied:"Copied! Paste it anywhere 📋",badh:"🏅 Your badges",maph:"🗺️ Journey map",edit:"✏️ Edit my details",slip:"Slipped? It's okay",foot:"A game for encouragement, not a substitute for a doctor. For nicotine replacement or any health concern, talk to a doctor or pharmacist. Health timings are approximate.",bt:"Craving battle ⚔️",bp:"Cravings pass within minutes. Pop the smoke puffs until time runs out, and breathe with me.",gone:"Craving's gone, done ✓",bin:"Breathe in…",bhold:"Hold…",bout:"Breathe out…",pops:["Nice!","Not one!","You're stronger!","Clean air!","More!","Hero!"],winT:"Battle won!",winP:(s)=>`You popped ${s} smoke puffs and the craving passed. Nafas is proud of you 💙`,ok:"Keep going",slipT:"Slipped? Lots of heroes have",slipP:"One cigarette doesn't erase what you've done. We'll reset the counter to now, and your badges and battles stay with you.",slipY:"Reset and keep going 💪",cancel:"No, go back",u:["d","h","m"],dl:"",du:"days left",reached:"✓ Reached",
+lv:["The start 🌱","First breath","Holding on","A full day!","Peak crusher","Hero week","Free","Star","Month champion 🏆","Legend 👑"],
+say:["I'm still a bit smoky… but I feel hope!","My heart is calming down, keep going!","The air in here is cleaner 😊","A whole day! I'm proud of you","The hardest days are behind you! 💪","A week! I breathe better now","Look at my colour! 🌸","I feel so light, thank you","A month!! You're my hero ✨","You're a true legend 👑"],
+mis:["Drink 8 glasses of water today 💧","Walk 10 minutes after a meal 🚶","Tell a friend you quit 📣","Swap evening coffee for mint tea 🌿","Write 3 reasons you quit ✍️","Go to bed early tonight 😴","Count what you saved and plan a treat 🎁","Change where you used to smoke 🪑","Try 4-4-6 breathing five times 🌬️","Eat a fruit instead of a cigarette 🍎","Make someone laugh today 😄","Tidy one small corner at home 🧹"],
+love:["Every craving you get through makes the next one weaker.","You're not depriving yourself, you're freeing yourself.","Your body thanks you every hour, even when you don't feel it.","You don't have to be perfect, just don't stop.","The people who love you breathe cleaner because of you.","Your smell, your breath, your energy… it's all coming back.","Hard days pass, and you stay the hero.","We're proud of you, even if no one said it today 💙"],
+shareTxt:(d,l,m)=>`🎮 I'm ${d} days smoke-free and reached level «${l}» in Nafas! Saved ${m}. Who's with me? 💪`,
+bd:[["⏱️","First 20 minutes"],["🌙","First 12 hours"],["☀️","A full day"],["⛰️","Beat the peak (3 days)"],["🔥","One week"],["🌸","Two weeks"],["🏆","A full month"],["💵","Saved a pack's price"],["💰","Saved 10 packs"],["⚔️","First battle"],["🛡️","5 battles"],["🦁","20 battles"],["🎯","First mission"],["⭐","7 missions"]],
+ms:[["20 minutes",1/3,"Heart rate and blood pressure start returning to normal"],["12 hours",12,"Carbon monoxide in the blood returns to normal"],["2 days",48,"Smell and taste start waking up"],["3 days",72,"Nicotine is mostly gone and breathing gets easier"],["2 weeks",336,"Circulation and lungs improve"],["1 month",720,"Coughing and shortness of breath ease"],["3 months",2160,"Lungs work noticeably better"],["1 year",8760,"Risk of heart disease drops to about half"]]}};
+let L="ar";try{L=localStorage.getItem("nafasLang")||"ar"}catch(e){}
+let st={name:"",quit:"",per:20,price:"",cur:"",wins:0,missions:[],slips:0};
+try{const s=JSON.parse(localStorage.getItem("nafas")||"null");if(s)st={...st,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem("nafas",JSON.stringify(st))}catch(e){}};
+const loc=()=>L==="ar"?"ar-EG":"en-US",n=x=>Math.floor(x).toLocaleString(loc());
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const dayIdx=()=>Math.floor((new Date()-new Date(2026,0,1))/D);
+
+function buddy(p,lv){
+  const g=[154,163,168],k=[255,143,163],c=g.map((v,i)=>Math.round(v+(k[i]-v)*p)),col=`rgb(${c})`,dk=`rgb(${c.map(v=>Math.round(v*.82))})`;
+  const m=p<.15?"M88 150 Q100 144 112 150":p<.5?"M86 148 Q100 156 114 148":"M82 146 Q100 166 118 146";
+  const smoke=Array.from({length:5},(_,i)=>`<circle cx="${50+i*25}" cy="${40-i%2*12}" r="${14+i%3*4}" fill="#9aa6ae" opacity="${(.55*(1-p)).toFixed(2)}"/>`).join("");
+  const spark=lv>=5?[[34,70],[168,64],[160,190],[38,186],[100,24]].map(([x,y],i)=>`<path d="M${x} ${y-9}L${x+3} ${y-3}L${x+9} ${y}L${x+3} ${y+3}L${x} ${y+9}L${x-3} ${y+3}L${x-9} ${y}L${x-3} ${y-3}Z" fill="#ffc93c" opacity=".95"><animate attributeName="opacity" values=".2;1;.2" dur="${1.6+i*.3}s" repeatCount="indefinite"/></path>`).join(""):"";
+  const crown=lv>=8?`<path d="M80 52 L86 30 L96 44 L100 26 L104 44 L114 30 L120 52 Z" fill="#ffc93c" stroke="#e0a400" stroke-width="2"/>`:"";
+  return `<svg viewBox="0 0 200 230" role="img"><ellipse cx="100" cy="218" rx="62" ry="9" fill="#000" opacity=".1"/>${smoke}
+  <path d="M100 58 V90" stroke="${dk}" stroke-width="10" stroke-linecap="round"/>
+  <path d="M96 86 C70 70 36 84 34 130 C32 178 60 204 86 196 C98 192 98 176 98 160 Z" fill="${col}"/>
+  <path d="M104 86 C130 70 164 84 166 130 C168 178 140 204 114 196 C102 192 102 176 102 160 Z" fill="${col}"/>
+  <path d="M52 120 C52 104 62 96 74 96" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".5"/>
+  ${crown}
+  <circle cx="78" cy="132" r="${p<.15?6:8}" fill="#10273a"/><circle cx="122" cy="132" r="${p<.15?6:8}" fill="#10273a"/>
+  <circle cx="81" cy="129" r="2.6" fill="#fff"/><circle cx="125" cy="129" r="2.6" fill="#fff"/>
+  ${p>.3?`<ellipse cx="64" cy="150" rx="9" ry="5" fill="#ff6b8a" opacity=".45"/><ellipse cx="136" cy="150" rx="9" ry="5" fill="#ff6b8a" opacity=".45"/>`:""}
+  <path d="${m}" stroke="#10273a" stroke-width="5" stroke-linecap="round" fill="none"/>${spark}</svg>`;
+}
+function calc(){
+  const q=new Date(st.quit),el=isNaN(q)?0:Math.max(0,Date.now()-q),h=el/H;
+  let lv=0;while(lv<LV.length-1&&h>=LV[lv+1])lv++;
+  const per=+st.per||0,price=+st.price||0,days=el/D;
+  return {el,h,lv,days,cigs:days*per,money:days*per/20*price,packs:days*per/20};
+}
+function money(v){return n(v)+(st.cur?" "+st.cur:"")}
+function draw(){
+  const t=T[L],c=calc(),p=Math.min(1,Math.sqrt(c.h/720));
+  $("bud").innerHTML=buddy(p,c.lv);
+  $("hello").textContent=t.hello(st.name||t.hero);
+  $("lvl").innerHTML=`${esc(t.lvlw)} ${n(c.lv+1)}: <em>${esc(t.lv[c.lv])}</em>`;
+  const lo=LV[c.lv],hi=LV[c.lv+1],pc=hi?Math.min(100,(c.h-lo)/(hi-lo)*100):100;
+  $("xp").style.width=pc+"%";$("xpbar").setAttribute("aria-valuenow",Math.round(pc));
+  if(hi){const r=(hi-c.h)*H;$("xpl").textContent=t.next(r>=D?n(r/D)+t.u[0]+" "+n(r%D/H)+t.u[1]:n(r/H)+t.u[1]+" "+n(r%H/6e4)+t.u[2])}else $("xpl").textContent=t.maxl;
+  $("clock").textContent=`${n(c.days)}${t.u[0]} ${n(c.el%D/H)}${t.u[1]} ${n(c.el%H/6e4)}${t.u[2]}`;
+  $("say").textContent="🫁 "+t.say[c.lv];
+  $("sDays").textContent=n(c.days);$("sMoney").textContent=money(c.money);$("sCigs").textContent=n(c.cigs);$("sWins").textContent=n(st.wins);
+  const di=dayIdx(),done=st.missions.includes(today());
+  $("mission").textContent=t.mis[di%t.mis.length];$("bMis").textContent=done?t.misdone:t.misdo;$("bMis").disabled=done;
+  $("love").textContent=t.love[di%t.love.length];
+  const mc=st.missions.length,cond=[c.h>=1/3,c.h>=12,c.h>=24,c.h>=72,c.h>=168,c.h>=336,c.h>=720,c.packs>=1&&+st.price>0,c.packs>=10&&+st.price>0,st.wins>=1,st.wins>=5,st.wins>=20,mc>=1,mc>=7];
+  $("badges").innerHTML=t.bd.map(([i,x],k)=>`<div class="bdg ${cond[k]?"on":""}"><i>${i}</i><b>${esc(x)}</b></div>`).join("");
+  $("bcount").textContent=`${n(cond.filter(Boolean).length)} / ${n(cond.length)}`;
+  $("map").innerHTML=t.ms.map(([a,hh,x])=>{const r=c.h>=hh,l=Math.max(1,Math.ceil((hh-c.h)/24));return `<div class="stop ${r?"on":""}"><small>${r?t.reached:(t.dl?t.dl+" ":"")+n(l)+" "+t.du}</small><b>${esc(a)}</b><br>${esc(x)}</div>`}).join("");
+}
+function render(){
+  const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+  document.title=t.logo+(L==="ar"?" | لعبة ترك السجاير":" | The quit-smoking game");
+  for(const el of document.querySelectorAll("[data-t]"))el.textContent=t[el.dataset.t];
+  $("lang").textContent=L==="ar"?"English":"العربية";
+  const playing=!!st.quit&&!isNaN(new Date(st.quit));
+  $("startScr").hidden=playing;$("gameScr").hidden=!playing;
+  if(playing)draw();else $("bud0").innerHTML=buddy(0,0);
+}
+const pad=x=>String(x).padStart(2,"0");
+const nowStr=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function fillForm(){$("iName").value=st.name;$("iQuit").value=st.quit;$("iPer").value=st.per;$("iPrice").value=st.price;$("iCur").value=st.cur}
+$("bNow").addEventListener("click",()=>{$("iQuit").value=nowStr()});
+$("bGo").addEventListener("click",()=>{
+  if(!$("iQuit").value){$("iQuit").focus();return}
+  const first=!st.quit;
+  Object.assign(st,{name:$("iName").value.trim(),quit:$("iQuit").value,per:$("iPer").value,price:$("iPrice").value,cur:$("iCur").value.trim()});
+  save();gtag("event",first?"start_game":"edit_details");render();scrollTo(0,0);
+});
+$("bEdit").addEventListener("click",()=>{fillForm();$("startScr").hidden=false;$("gameScr").hidden=true;scrollTo(0,0)});
+$("lang").addEventListener("click",()=>{L=L==="ar"?"en":"ar";try{localStorage.setItem("nafasLang",L)}catch(e){}gtag("event","switch_language",{lang:L});render()});
+$("bMis").addEventListener("click",()=>{const d=today();if(!st.missions.includes(d)){st.missions.push(d);save();gtag("event","mission_done");draw()}});
+$("bShare").addEventListener("click",async()=>{
+  const t=T[L],c=calc(),txt=t.shareTxt(n(c.days),t.lv[c.lv],money(c.money))+" "+location.href;
+  try{await navigator.clipboard.writeText(txt);$("bShare").textContent=t.copied;gtag("event","share_copy")}catch(e){$("bShare").textContent=txt}
+  setTimeout(()=>$("bShare").textContent=t.share,2600);
+});
+function msg(icon,title,body,btns){
+  $("mI").textContent=icon;$("mT").textContent=title;$("mP").textContent=body;
+  $("mA").innerHTML="";for(const [lab,cls,fn] of btns){const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=lab;b.addEventListener("click",()=>{$("ovMsg").hidden=true;fn&&fn()});$("mA").appendChild(b)}
+  $("ovMsg").hidden=false;$("mA").firstChild.focus();
+}
+$("bSlip").addEventListener("click",()=>{const t=T[L];msg("🤗",t.slipT,t.slipP,[[t.slipY,"pri",()=>{st.quit=nowStr();st.slips=(st.slips||0)+1;save();gtag("event","slip_reset");render()}],[t.cancel,"sec"]])});
+// craving battle
+let bt=null;
+function endBattle(won){
+  if(!bt)return;clearInterval(bt.tick);clearInterval(bt.spawn);clearInterval(bt.br);
+  const s=bt.score;bt=null;$("arena").querySelectorAll(".puff,.pop").forEach(e=>e.remove());$("ovBattle").hidden=true;
+  if(won){st.wins=(st.wins||0)+1;save();gtag("event","craving_battle_win",{puffs:s});const t=T[L];draw();msg("🏆",t.winT,t.winP(n(s)),[[t.ok,"pri"]])}
+}
+function spawn(){
+  const a=$("arena"),b=document.createElement("button");b.type="button";b.className="puff";b.setAttribute("aria-label","💨");
+  const w=a.clientWidth;b.style.left=Math.random()*(w-90)+10+"px";b.style.animationDuration=(4+Math.random()*3)+"s";
+  b.addEventListener("pointerdown",e=>{e.preventDefault();if(!bt)return;bt.score++;$("bScore").textContent=n(bt.score);
+    const p=document.createElement("span");p.className="pop";const t=T[L];p.textContent=t.pops[bt.score%t.pops.length];
+    p.style.left=b.style.left;p.style.top=(b.getBoundingClientRect().top-a.getBoundingClientRect().top)+"px";a.appendChild(p);setTimeout(()=>p.remove(),800);b.remove()});
+  b.addEventListener("animationend",()=>b.remove());a.appendChild(b);
+}
+$("bCrave").addEventListener("click",()=>{
+  gtag("event","craving_battle_start");
+  const t=T[L];bt={left:120,score:0,ph:0};$("bScore").textContent=n(0);$("bTime").textContent="2:00";$("ovBattle").hidden=false;
+  const steps=[t.bin,t.bhold,t.bout];$("breath").textContent=steps[0];
+  bt.br=setInterval(()=>{if(!bt)return;bt.ph=(bt.ph+1)%3;$("breath").textContent=steps[bt.ph]},4000);
+  bt.spawn=setInterval(spawn,650);spawn();
+  bt.tick=setInterval(()=>{if(!bt)return;bt.left--;$("bTime").textContent=Math.floor(bt.left/60)+":"+pad(bt.left%60);if(bt.left<=0)endBattle(true)},1000);
+  $("bDone").focus();
+});
+$("bDone").addEventListener("click",()=>endBattle(true));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("ovMsg").hidden)$("ovMsg").hidden=true;else if(bt)endBattle(true)}});
+fillForm();render();setInterval(()=>{if(!$("gameScr").hidden&&!bt)draw()},60000);
+}
+</script>
+</body>
+</html>
